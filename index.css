@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+/* Fuente elegante */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&display=swap');
+
+
+@layer utilities {
+  .font-elegant { font-family: 'Playfair Display', serif; }
+}
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap');
+
+
+
+:root{
+  --font-news-title: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial;
+  --font-news-body:  'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial;
+}
+.font-news-title{ font-family: var(--font-news-title); }
+.font-news-body{  font-family: var(--font-news-body); }
+
+
+
+
+
+@keyframes bounce-card {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.06);
+  }
+
+  50% {
+    transform: scale(0.98);
+  }
+
+  70% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.bounce-on-hover:hover {
+  animation: bounce-card 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  z-index: 1;
+}
+
+.text-outline {
+  text-shadow:
+    2px 2px 0 #0a2164,
+    -2px -2px 0 #0a2164,
+    2px -2px 0 #0a2164,
+    -2px 2px 0 #0a2164,
+    0px 2px 10px #000,
+    0px 4px 24px #000;
+}
+
+@layer utilities {
+  .arrow-button {
+    @apply absolute top-1/2 -translate-y-1/2 w-14 h-14 flex items-center justify-center rounded-full bg-black/30 transition-all duration-300 bg-cover bg-center z-20;
+    backdrop-filter: blur(4px);
+    background-blend-mode: overlay;
+  }
+
+  .arrow-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1) translateY(-50%);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .animate-dropdown {
+    animation: dropdown-fade .50s cubic-bezier(.33, 1.02, .65, 1);
+  }
+
+  @keyframes dropdown-fade {
+    0% {
+      opacity: 0;
+      transform: translateY(-8px) scaleY(.96);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+  }
+}
+
+@keyframes accordion-open {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-animate {
+  animation: accordion-open 0.3s ease-out forwards;
+}
+
+@keyframes wa-draw {
+  0%   { stroke-dashoffset: 140; }
+  50%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 140; }
+}
+
+.wa-draw path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: wa-draw 2.6s ease-in-out infinite;
+}
+
+
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+.dashboard-body { background-color: #F6F8FB; }
